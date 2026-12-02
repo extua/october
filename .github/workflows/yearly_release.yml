@@ -17,17 +17,11 @@ jobs:
         run: cargo install --locked typst-cli
 
       - name: Generate calendar
-        run: typst compile template/main.typ 2027_calendar.pdf
-
-      - name: Upload PDF file
-        uses: actions/upload-artifact@v7
-        with:
-          name: PDF
-          path: 2027_calendar.pdf
+        run: typst compile template/main.typ calendar.pdf
 
       - name: Publish release
         uses: softprops/action-gh-release@v3
         with:
-          name: "${{ github.ref_name }}" #need to create a tag here
+          tag_name: "v1.1.0+2027"
           body: "Happy New Year 2027! 📅"
-          files: 2027_calendar.pdf
+          files: calendar.pdf
