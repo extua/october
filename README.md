@@ -9,7 +9,7 @@ as well as an optional argument for if Sunday or Monday should be considered the
 
 ```typst
 #show: calendar.with(
-  year: 2026,
+  year: 2027,
   sunday-as-start: true
 )
 ```
